@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I ❤ YOU Animation</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f8c471;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .wrapper {
+      position: relative;
+      font-size: 3rem;
+      font-weight: bold;
+      color: purple;
+      display: flex;
+      align-items: center;
+    }
+
+    .heart { color: red; }
+
+    .line {
+      font-size: 3rem;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform 0.6s ease;
+    }
+
+    .line.left  { left: -80px; }
+    .line.right { right: -80px; }
+
+    /* когда линии сжимаются */
+    .shrink .line.left  { transform: translate(80px, -50%); }
+    .shrink .line.right { transform: translate(-80px, -50%); }
+
+    .text {
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .hide {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper" id="box">
+    <span class="line left">|</span>
+    <span class="text" id="text">I LOVE YOU</span>
+    <span class="line right">|</span>
+  </div>
+
+  <script>
+    const textEl = document.getElementById("text");
+    const box = document.getElementById("box");
+    const phrases = ["I LOVE YOU", "I ❤ YOU", "I ❤ U"];
+    let i = 0;
+
+    function changeText() {
+      // линии съезжаются внутрь
+      box.classList.add("shrink");
+      textEl.classList.add("hide");
+
+      // меняем текст в момент сжатия
+      setTimeout(() => {
+        i = (i + 1) % phrases.length;
+        textEl.innerHTML = phrases[i];
+      }, 600);
+
+      // линии возвращаются назад и текст снова появляется
+      setTimeout(() => {
+        box.classList.remove("shrink");
+        textEl.classList.remove("hide");
+      }, 1200);
+    }
+
+    // запуск каждые 3 секунды
+    setInterval(changeText, 3000);
+  </script>
+</body>
+</html>
